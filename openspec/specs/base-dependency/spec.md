@@ -12,4 +12,3 @@ the same current sim-base tag (realigned from its stale pin), consistent after
 #### Scenario: sub-module pins are consistent
 - **WHEN** `go.mod` is inspected after realign
 - **THEN** all kubesim_base requires share the same new tag and `go build ./...` is green
-

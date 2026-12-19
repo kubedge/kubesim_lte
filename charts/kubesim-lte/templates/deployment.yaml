@@ -80,7 +80,7 @@ spec:
               mountPath: /etc/kubedge/kubesim_conf.yaml
               subPath: kubesim_conf.yaml
               readOnly: true
-            - name: kubedge 
+            - name: kubedge
               mountPath: /etc/kubedge
           resources:
 {{ toYaml .Values.resources | indent 12 }}

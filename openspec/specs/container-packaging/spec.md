@@ -13,4 +13,3 @@ example CR SHALL reference the arch-independent name.
 #### Scenario: an image serves all target arches
 - **WHEN** `docker buildx imagetools inspect <image>:<tag>` runs after a build
 - **THEN** it resolves to a manifest list including `linux/arm64`, with no arch-suffixed variant
-
