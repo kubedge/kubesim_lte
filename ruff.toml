@@ -1,3 +1,6 @@
 # This is a Go project: ruff runs only from pre-commit. The claude-meta delivery adds
-# .agents/ and plugins/ (Python 3.14, run with `uv run`); they are linted upstream.
-extend-exclude = [".agents", "plugins"]
+# .agents/, plugins/, .claude/ hooks and bin/*.py (Python 3.14, run with `uv run --script`);
+# they are linted upstream. force-exclude makes the exclude hold when pre-commit passes
+# those files by name.
+force-exclude = true
+extend-exclude = [".agents", "plugins", ".claude", "bin/*.py"]
