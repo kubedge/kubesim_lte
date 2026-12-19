@@ -91,3 +91,5 @@ prototypes/
 # Claude Code worktrees (`claude --worktree`, subagent isolation) — inside a session's scope,
 # never committed (spec sibling-access-practice)
 .claude/worktrees/
+# Session scratch (back-burner / front-burner checkpoints)
+.local/
