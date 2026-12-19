@@ -23,4 +23,3 @@ before sending patches.
 
 Unless otherwise noted, the Go source files are distributed under
 the Apache 2 license found in the LICENSE file.
-

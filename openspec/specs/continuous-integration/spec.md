@@ -13,4 +13,3 @@ Makefile.
 #### Scenario: CI gates a push
 - **WHEN** a commit is pushed to a branch with `go.mod` present
 - **THEN** the four Go jobs run and a failure blocks the change
-
