@@ -59,6 +59,18 @@ fmt: setup
 vet: fmt
 	go vet -composites=false ./cmd/...
 
+# Dev loop: `make build test vet lint` (matches CI's go jobs).
+# `build` writes to /dev/null: `go build ./...` would collide with the cmd/ dir.
+.PHONY: build test lint
+build:
+	go build -o /dev/null ./...
+
+test:
+	go test ./... -race -coverprofile=cover.out
+
+lint:
+	golangci-lint run ./...
+
 # ---------------------------------------------------------------------------
 # Cross-platform multi-arch image (buildx) — THE go-forward path.
 # Drives build/Dockerfile.buildkit directly. The Dockerfile already pins the
@@ -74,6 +86,11 @@ PLATFORMS ?= linux/arm64,linux/amd64
 .PHONY: docker-buildx
 docker-buildx: fmt vet ## Build and push the multi-arch kubesim_lte image
 	$(CONTAINER_TOOL) buildx build --push --platform=$(PLATFORMS) -t ${IMG} -f build/Dockerfile.buildkit .
+
+# CI image-check: build every platform, push nothing (no registry credentials).
+.PHONY: docker-buildx-check
+docker-buildx-check:
+	$(CONTAINER_TOOL) buildx build --platform=$(PLATFORMS) -t ${IMG} -f build/Dockerfile.buildkit .
 
 # Run against the configured Kubernetes cluster in ~/.kube/config
 install:
